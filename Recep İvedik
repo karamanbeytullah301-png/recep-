@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Recep İvedik Quiz</title>
+
+<style>
+
+body{
+font-family: Arial;
+background: linear-gradient(45deg,#ff9800,#ff5722);
+text-align:center;
+color:white;
+padding:40px;
+}
+
+.kutu{
+background:white;
+color:black;
+max-width:500px;
+margin:auto;
+padding:30px;
+border-radius:15px;
+}
+
+button{
+display:block;
+width:100%;
+margin:10px 0;
+padding:12px;
+font-size:16px;
+border:none;
+border-radius:8px;
+background:#2196f3;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#1976d2;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Recep İvedik Quiz 😂</h1>
+
+<div class="kutu" id="menu">
+
+<h2>Oyuna Hoşgeldin</h2>
+
+<button onclick="basla()">Oyuna Başla</button>
+
+</div>
+
+<div class="kutu" id="oyun" style="display:none">
+
+<div id="puan">Puan: 0</div>
+
+<h2 id="soru"></h2>
+
+<div id="cevaplar"></div>
+
+<div id="sonuc"></div>
+
+<button onclick="yeniden()" id="yenidenBtn" style="display:none">Tekrar Oyna</button>
+
+</div>
+
+<script>
+
+let puan=0;
+let soruNo=0;
+
+let sorular=[
+
+{
+soru:"Recep İvedik karakterini kim oynuyor?",
+cevaplar:["Şahan Gökbakar","Cem Yılmaz","Ata Demirer","Tolga Çevik"],
+dogru:0
+},
+
+{
+soru:"Recep İvedik genelde nasıl biridir?",
+cevaplar:["Kibar","Komik ve kaba","Sessiz","Utangaç"],
+dogru:1
+},
+
+{
+soru:"Recep İvedik hangi ülkenin karakteridir?",
+cevaplar:["Türkiye","Almanya","İtalya","Fransa"],
+dogru:0
+},
+
+{
+soru:"Recep İvedik filmleri hangi türdür?",
+cevaplar:["Korku","Komedi","Bilim Kurgu","Romantik"],
+dogru:1
+}
+
+];
+
+function basla(){
+
+document.getElementById("menu").style.display="none";
+document.getElementById("oyun").style.display="block";
+
+soruyuGoster();
+
+}
+
+function soruyuGoster(){
+
+let s=sorular[soruNo];
+
+document.getElementById("soru").innerText=s.soru;
+
+let cevapHTML="";
+
+s.cevaplar.forEach((c,i)=>{
+cevapHTML+=`<button onclick="kontrol(${i})">${c}</button>`;
+});
+
+document.getElementById("cevaplar").innerHTML=cevapHTML;
+
+}
+
+function kontrol(secim){
+
+if(secim==sorular[soruNo].dogru){
+
+puan+=10;
+
+document.getElementById("sonuc").innerText="Doğru 🎉";
+
+}else{
+
+document.getElementById("sonuc").innerText="Yanlış 😅";
+
+}
+
+document.getElementById("puan").innerText="Puan: "+puan;
+
+setTimeout(sonraki,1000);
+
+}
+
+function sonraki(){
+
+document.getElementById("sonuc").innerText="";
+
+soruNo++;
+
+if(soruNo<sorular.length){
+
+soruyuGoster();
+
+}else{
+
+document.getElementById("soru").innerText="Oyun Bitti";
+
+document.getElementById("cevaplar").innerHTML="";
+
+document.getElementById("sonuc").innerText="Toplam Puan: "+puan;
+
+document.getElementById("yenidenBtn").style.display="block";
+
+}
+
+}
+
+function yeniden(){
+
+puan=0;
+soruNo=0;
+
+document.getElementById("puan").innerText="Puan: 0";
+document.getElementById("yenidenBtn").style.display="none";
+
+soruyuGoster();
+
+}
+
+</script>
+
+</body>
+</html>
